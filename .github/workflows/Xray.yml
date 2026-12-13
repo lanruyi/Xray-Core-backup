@@ -29,20 +29,21 @@ jobs:
         cp -rf ./tmp/Xray-Core/app ./
         cp -rf ./tmp/Xray-Core/common ./
         cp -rf ./tmp/Xray-Core/core ./
-        cp -rf ./tmp/Xray-Core/features ./
         cp -rf ./tmp/Xray-Core/infra ./
         cp -rf ./tmp/Xray-Core/main ./
         cp -rf ./tmp/Xray-Core/proxy ./
         cp -rf ./tmp/Xray-Core/testing ./
         cp -rf ./tmp/Xray-Core/transport ./
+        cp -rf ./tmp/Xray-Core/CODE_OF_CONDUCT.md ./
+        cp -rf ./tmp/Xray-Core/CONTRIBUTING.md ./
+        cp -rf ./tmp/Xray-Core/LICENSE ./
         cp -rf ./tmp/Xray-Core/README.md ./
+        cp -rf ./tmp/Xray-Core/SECURITY.md ./
         cp -rf ./tmp/Xray-Core/go.mod ./
         cp -rf ./tmp/Xray-Core/go.sum ./
-        cp -rf ./tmp/Xray-Core/LICENSE ./
-        cp -rf ./tmp/Xray-Core/CODE_OF_CONDUCT.md ./
     - name: Apply commit changes
       run: |
-        git add ./app/ ./common/ ./core/ ./features/ ./infra/ ./main/ ./proxy/ ./testing/ ./transport/ ./README.md ./go.mod ./go.sum ./LICENSE ./CODE_OF_CONDUCT.md
+        git add ./app/ ./common/ ./core/ ./infra/ ./main/ ./proxy/ ./testing/ ./transport/ ./CODE_OF_CONDUCT.md ./CONTRIBUTING.md ./LICENSE ./README.md ./SECURITY.md ./go.mod ./go.sum
         echo -e "[bot] Xray-Core: update\n\nlatest commit: $(cat ./tmp/Xray-Core/.git/refs/heads/main)" > ./tmp/message
         git commit --file="./tmp/message" || exit 0
     - name: Push Commits
